@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Weather Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .dashboard {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .temp {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff8c00;
+        }
+
+        .description {
+            font-size: 20px;
+            color: #666;
+            text-transform: capitalize;
+        }
+
+        .details {
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <h1>Weather in {{ city }}</h1>
+
+        {% if weather.cod == 200 %}
+        <div class="temp">{{ weather.main.temp }} °C</div>
+        <div class="description">{{ weather.weather[0].description }}</div>
+
+        <div class="details">
+            <p><strong>Humidity:</strong> {{ weather.main.humidity }}%</p>
+            <p><strong>Wind Speed:</strong> {{ weather.wind.speed }} m/s</p>
+        </div>
+        {% else %}
+        <p style="color: red;">Error loading weather data. Please check your API key.</p>
+        <p>API Message: {{ weather.message }}</p>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
